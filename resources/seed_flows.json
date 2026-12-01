@@ -1,0 +1,58 @@
+[
+  {
+    "version": 1,
+    "name": "Two-Stage Discovery & Action",
+    "engine": "B",
+    "stages": [
+      {
+        "url": "https://example.com",
+        "relativeToPrevious": false,
+        "minWaitMs": 1200,
+        "maxWaitMs": 2800,
+        "timeoutMs": 30000,
+        "preScroll": { "enabled": true, "minMoves": 1, "maxMoves": 3 },
+        "steps": [
+          { "type": "waitFor", "selectors": ["a", "role=link"], "optional": false },
+          { "type": "click", "selectors": ["a[href]", "role=link"], "optional": false }
+        ],
+        "onFail": "abort",
+        "enabled": true
+      },
+      {
+        "url": "",
+        "relativeToPrevious": true,
+        "minWaitMs": 1500,
+        "maxWaitMs": 3500,
+        "timeoutMs": 30000,
+        "preScroll": { "enabled": true, "minMoves": 2, "maxMoves": 4 },
+        "steps": [
+          { "type": "waitFor", "selectors": ["h1", "main"], "optional": false },
+          { "type": "extract", "selectors": ["h1"], "text": "heading", "optional": true }
+        ],
+        "onFail": "abort",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "name": "Single-Page Form Search",
+    "engine": "B",
+    "stages": [
+      {
+        "url": "https://example.org",
+        "relativeToPrevious": false,
+        "minWaitMs": 1000,
+        "maxWaitMs": 2500,
+        "timeoutMs": 25000,
+        "preScroll": { "enabled": true, "minMoves": 1, "maxMoves": 2 },
+        "steps": [
+          { "type": "hover", "selectors": ["h1"], "optional": true },
+          { "type": "assert", "selectors": ["body"], "text": "Example", "optional": false }
+        ],
+        "onFail": "abort",
+        "enabled": true
+      }
+    ]
+  }
+]
